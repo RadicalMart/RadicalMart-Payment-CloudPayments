@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="payment">
+		<field name="cloudpayments_public_id" type="text"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_PUBLIC_ID"
+			   class="input-xlarge"
+			   autocomplete="false"/>
+		<field name="cloudpayments_api_secret" type="password"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_API_SECRET"
+			   class="input-xlarge"
+			   autocomplete="false"/>
+		<field name="cloudpayments_inn" type="text"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_INN"
+			   class="input-xlarge"/>
+		<field name="cloudpayments_vat" type="list"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT"
+			   default="-1">
+			<option value="-1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_NONE</option>
+			<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_0</option>
+			<option value="10">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_10</option>
+			<option value="12">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_12</option>
+			<option value="20">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_20</option>
+			<option value="110">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_110</option>
+			<option value="120">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_VAT_120</option>
+		</field>
+		<field name="cloudpayments_currency" type="list"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY"
+			   default="RUB">
+			<option value="RUB">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_RUB</option>
+			<option value="EUR">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_EUR</option>
+			<option value="USD">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_USD</option>
+			<option value="GBP">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_GBP</option>
+			<option value="UAH">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_UAH</option>
+			<option value="BYN">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_BYN</option>
+			<option value="KZT">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_KZT</option>
+			<option value="AZN">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_AZN</option>
+			<option value="CHF">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_CHF</option>
+			<option value="CZK">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_CZK</option>
+			<option value="CAD">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_CAD</option>
+			<option value="PLN">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_PLN</option>
+			<option value="SEK">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_SEK</option>
+			<option value="TRY">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_TRY</option>
+			<option value="CNY">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_CNY</option>
+			<option value="INR">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_INR</option>
+			<option value="BRL">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_BRL</option>
+			<option value="ZAL">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_ZAL</option>
+			<option value="UZS">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_UZS</option>
+			<option value="BGL">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CURRENCY_BGL</option>
+		</field>
+		<field name="cloudpayments_taxation_system" type="list"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM"
+			   default="-1">
+			<option value="-1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_DEFAULT</option>
+			<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_0</option>
+			<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_1</option>
+			<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_2</option>
+			<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_3</option>
+			<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_4</option>
+			<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_5</option>
+		</field>
+		<field name="cloudpayments_calculation_place" type="text"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CALCULATION_PLACE"
+			   class="input-xlarge"/>
+		<field name="cloudpayments_kassa_method" type="list"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD"
+			   default="0">
+			<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_0</option>
+			<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_1</option>
+			<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_2</option>
+			<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_3</option>
+			<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_4</option>
+			<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_5</option>
+			<option value="6">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_6</option>
+			<option value="7">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_METHOD_7</option>
+		</field>
+		<field name="cloudpayments_kassa_object" type="list"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT"
+			   default="4">
+			<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_0</option>
+			<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_1</option>
+			<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_2</option>
+			<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_3</option>
+			<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_4</option>
+			<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_5</option>
+			<option value="6">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_6</option>
+			<option value="7">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_7</option>
+			<option value="8">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_8</option>
+			<option value="9">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_9</option>
+			<option value="10">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_10</option>
+			<option value="11">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_11</option>
+			<option value="12">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_12</option>
+			<option value="13">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_KASSA_OBJECT_13</option>
+		</field>
+		<field name="cloudpayments_send_email" type="radio"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_SEND_EMAIL"
+			   class="btn-group btn-group-yesno"
+			   default="1">
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+		<field name="cloudpayments_send_sms" type="radio"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_SEND_SMS"
+			   class="btn-group btn-group-yesno"
+			   default="1">
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+	</fieldset>
+</form>
