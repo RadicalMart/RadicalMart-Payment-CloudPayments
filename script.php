@@ -32,7 +32,7 @@ class PlgRadicalMart_PaymentCloudPaymentsInstallerScript
 	 *
 	 * @return  boolean True on success, False on failure.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	function postflight($type, $parent)
 	{
@@ -50,7 +50,7 @@ class PlgRadicalMart_PaymentCloudPaymentsInstallerScript
 	 *
 	 * @param   InstallerAdapter  $parent  Parent object calling object.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function enablePlugin($parent)
 	{
@@ -73,7 +73,7 @@ class PlgRadicalMart_PaymentCloudPaymentsInstallerScript
 	 *
 	 * @return  boolean  True on success.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	public function parseLayouts(SimpleXMLElement $element, $installer)
 	{
@@ -119,7 +119,7 @@ class PlgRadicalMart_PaymentCloudPaymentsInstallerScript
 	 *
 	 * @param   InstallerAdapter  $parent  Parent object calling object.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	public function uninstall($parent)
 	{
@@ -134,7 +134,7 @@ class PlgRadicalMart_PaymentCloudPaymentsInstallerScript
 	 *
 	 * @return  boolean  True on success.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function removeLayouts(SimpleXMLElement $element)
 	{

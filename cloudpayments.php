@@ -12,10 +12,9 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\CMSApplication;
-use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
 use Joomla\CMS\Http\Http;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Registry\Registry;
 
@@ -26,7 +25,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  CMSApplication
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected $app = null;
 
@@ -35,10 +34,17 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  boolean
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected $autoloadLanguage = true;
 
+	/**
+	 * Method to send data for Express confing.
+	 *
+	 * @return array Express list data.
+	 *
+	 * @since   __DEPLOY_VERSION__
+	 */
 	public function onRadicalMartExpressPaymentMethods()
 	{
 		return array(
@@ -47,6 +53,19 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 		);
 	}
 
+	/**
+	 * Method to create order.
+	 *
+	 * @param   object    $order   Order data object.
+	 * @param   Registry  $params  jAtomS component params.
+	 * @param   array     $links   jAtomS plugin links.
+	 *
+	 * @throws  Exception
+	 *
+	 * @return  array  Payment redirect data on success.
+	 *
+	 * @since   __DEPLOY_VERSION__
+	 */
 	public function onRadicalMartExpressPay($order, $links, $params)
 	{
 		$result = array(
@@ -82,7 +101,6 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 			$customerReceipt->items[] = $item;
 		}
 
-
 		// Prepare amounts
 		$amounts                  = new stdClass();
 		$amounts->electronic      = $order->total['final'];
@@ -90,7 +108,6 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 		$amounts->credit          = 0;
 		$amounts->provision       = 0;
 		$customerReceipt->amounts = $amounts;
-
 
 		// Prepare data
 		$data = array(
@@ -114,7 +131,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 
 			if (!empty($order->contacts['phone']))
 			{
-				$phone                  = RadicalMartExpressHelperUser::cleanPhone($order->contacts['phone']);
+				$phone                  = RadicalMartHelperUser::cleanPhone($order->contacts['phone']);
 				$data['Phone']          = $phone;
 				$data['SendSms']        = ($params->get('cloudpayments_send_sms', 1)) ? true : false;
 				$customerReceipt->phone = $phone;
@@ -142,6 +159,89 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 		return $result;
 	}
 
+	/**
+	 * Method to set order pay status after payment
+	 *
+	 * @param   array                           $input
+	 * @param   RadicalMartExpressModelPayment  $model
+	 * @param   Registry                        $params
+	 *
+	 * @since  __DEPLOY_VERSION__
+	 */
+	public function onRadicalMartExpressCallback($input, $model, $params)
+	{
+		// Add logger
+		Log::addLogger(array(
+			'text_file'         => 'plg_radicalmart_payment_cloudpayments.php',
+			'text_entry_format' => "{DATETIME}\t{CLIENTIP}\t{MESSAGE}\t{PRIORITY}"),
+			Log::ALL, array('plg_radicalmart_payment_cloudpayments'));
+
+		try
+		{
+			if (empty($input['TransactionId']))
+			{
+				throw new Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_TRANSACTION_NOT_FOUND'));
+			}
+
+			// Get transaction
+			$request      = $this->sendRequest('payments/get', array('TransactionId' => $input['TransactionId']),
+				array(
+					'userauth'     => $params->get('cloudpayments_public_id'),
+					'passwordauth' => $params->get('cloudpayments_api_secret'),
+				));
+			$requestModel = $request->get('Model');
+
+			// Get order
+			if (!$order = $model->getOrder($requestModel->InvoiceId))
+			{
+				$messages = array();
+				foreach ($model->getErrors() as $error)
+				{
+					$messages[] = ($error instanceof Exception) ? $error->getMessage() : $error;
+				}
+				if (empty($messages)) $messages[] = Text::_('COM_RADICALMART_EXPRESS_ERROR_ORDER_NOT_FOUND');
+
+				throw new Exception(implode(PHP_EOL, $messages), 404);
+			}
+
+			if ($requestModel->Status === 'Completed' && $order->status->id !== 2)
+			{
+				if (!$model->updateStatus($order->id, 2))
+				{
+					$messages = array();
+					foreach ($model->getErrors() as $error)
+					{
+						$messages[] = ($error instanceof Exception) ? $error->getMessage() : $error;
+					}
+					throw new Exception(implode(PHP_EOL, $messages), 500);
+				}
+			}
+		}
+		catch (Exception $e)
+		{
+			Log::add($e->getMessage(), Log::ERROR, 'plg_radicalmart_payment_cloudpayments');
+
+			return $this->setResponse();
+		}
+
+		return $this->setResponse();
+	}
+
+	/**
+	 * Method ot set CloudPayments response.
+	 *
+	 * @return bool
+	 *
+	 * @since  __DEPLOY_VERSION__
+	 */
+	public function setResponse()
+	{
+		header('Content-Type: application/json');
+		echo json_encode(array('code' => 0));
+		$this->app->close(200);
+
+		return true;
+	}
 
 	/**
 	 * Method to send new order notification.
@@ -154,7 +254,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return  Registry  Response data on success.
 	 *
-	 * @since  1.0.0
+	 * @since   1.0.0
 	 */
 	protected function sendRequest($method = null, $data = array(), $access = array())
 	{
