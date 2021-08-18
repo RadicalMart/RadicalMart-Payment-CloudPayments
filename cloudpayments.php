@@ -160,11 +160,11 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	}
 
 	/**
-	 * Method to set order pay status after payment
+	 * Method to set order pay status after payment.
 	 *
-	 * @param   array                           $input
-	 * @param   RadicalMartExpressModelPayment  $model
-	 * @param   Registry                        $params
+	 * @param   array                           $input   Input data.
+	 * @param   RadicalMartExpressModelPayment  $model   RadicalMartExpress model.
+	 * @param   Registry                        $params  RadicalMartExpress params.
 	 *
 	 * @since  __DEPLOY_VERSION__
 	 */
@@ -254,7 +254,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return  Registry  Response data on success.
 	 *
-	 * @since   1.0.0
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function sendRequest($method = null, $data = array(), $access = array())
 	{
