@@ -12,10 +12,12 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Http\Http;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 
 class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
@@ -258,7 +260,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 */
 	protected function sendRequest($method = null, $data = array(), $access = array())
 	{
-		if (empty($method)) throw new Exception(Text::_('PLG_JATOMS_CLOUDPAYMENTS_ERROR_METHOD_NOT_FOUND'));
+		if (empty($method)) throw new Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_METHOD_NOT_FOUND'));
 
 		if (!is_array($data)) $data = (new Registry($data))->toArray();
 
@@ -273,15 +275,47 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 		{
 			preg_match('#<title>(.*)</title>#', $response->body, $matches);
 			$text = (!empty($matches[1])) ? $matches[1] : 'Unknown';
-			throw new Exception($text, $response->code);
+			throw new Exception('CloudPayments: ' . $text, $response->code);
 		}
 		$response = new Registry($response->body);
 
 		if (!$response->get('Success') && !empty($response->get('Message')))
 		{
-			throw new Exception($response->get('Message'));
+			throw new Exception('CloudPayments: ' . $response->get('Message'));
 		}
 
 		return $response;
+	}
+
+
+	/**
+	 * Method to add download key to url
+	 *
+	 * @param   string  $url      URL of file to download.
+	 * @param   array   $headers  Http request headers.
+	 *
+	 * @since  __DEPLOY_VERSION__
+	 */
+	public function onRadicalMartInstallerBeforePackageDownload(&$url, &$headers)
+	{
+		$uri = Uri::getInstance($url);
+		if ($uri->getHost() === 'radicalmart.ru' && $uri->getVar('element') === 'plg_radicalmart_payment_cloudpayments')
+		{
+			$component = (!empty(ComponentHelper::getComponent('com_radicalmart_express')->id)) ?
+				'com_radicalmart_express' : 'com_radicalmart';
+			$params    = ComponentHelper::getParams($component);
+
+
+			if ($download_key = $params->get('cloudpayments_product_key', $params->get('product_key')))
+			{
+				$uri->setVar('download_key', $download_key);
+				$url = $uri->toString();
+			}
+			else
+			{
+				$this->app->enqueueMessage(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_EMPTY_PRODUCT_KEY'), 'notice');
+			}
+		}
+
 	}
 }
