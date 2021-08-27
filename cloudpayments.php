@@ -2,7 +2,7 @@
 /*
  * @package     RadicalMart Package
  * @subpackage  plg_radicalmart_payment_cloudpayments
- * @version     __DEPLOY_VERSION__
+ * @version     1.0.0
  * @author      Delo Design - delo-design.ru
  * @copyright   Copyright (c) 2021 Delo Design. All rights reserved.
  * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
@@ -27,7 +27,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  CMSApplication
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	protected $app = null;
 
@@ -36,16 +36,16 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  boolean
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	protected $autoloadLanguage = true;
 
 	/**
-	 * Method to send data for Express confing.
+	 * Method to send data for Express config.
 	 *
 	 * @return array Express list data.
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	public function onRadicalMartExpressPaymentMethods()
 	{
@@ -66,7 +66,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return  array  Payment redirect data on success.
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	public function onRadicalMartExpressPay($order, $links, $params)
 	{
@@ -168,7 +168,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 * @param   RadicalMartExpressModelPayment  $model   RadicalMartExpress model.
 	 * @param   Registry                        $params  RadicalMartExpress params.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.0.0
 	 */
 	public function onRadicalMartExpressCallback($input, $model, $params)
 	{
@@ -234,7 +234,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return bool
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.0.0
 	 */
 	public function setResponse()
 	{
@@ -256,7 +256,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return  Registry  Response data on success.
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	protected function sendRequest($method = null, $data = array(), $access = array())
 	{
@@ -287,14 +287,13 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 		return $response;
 	}
 
-
 	/**
-	 * Method to add download key to url
+	 * Method to add download key to url.
 	 *
 	 * @param   string  $url      URL of file to download.
 	 * @param   array   $headers  Http request headers.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.0.0
 	 */
 	public function onRadicalMartInstallerBeforePackageDownload(&$url, &$headers)
 	{
