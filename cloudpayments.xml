@@ -7,7 +7,7 @@
 	<license>https://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
 	<authorEmail>boss@delo-design.ru</authorEmail>
 	<authorUrl>https://delo-design.ru</authorUrl>
-	<version>0.1.0</version>
+	<version>1.0.0</version>
 	<description>PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_DESCRIPTION</description>
 	<scriptfile>script.php</scriptfile>
 	<languages folder="language">
@@ -20,4 +20,9 @@
 		<folder>forms</folder>
 		<filename plugin="cloudpayments">cloudpayments.php</filename>
 	</files>
+	<updateservers>
+		<server type="extension" priority="1" name="RadicalMart - CloudPayments">
+			https://radicalmart.ru/update?element=plg_radicalmart_payment_cloudpayments
+		</server>
+	</updateservers>
 </extension>

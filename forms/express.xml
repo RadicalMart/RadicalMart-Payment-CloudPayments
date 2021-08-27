@@ -106,4 +106,9 @@
 			<option value="0">JNO</option>
 		</field>
 	</fieldset>
+	<fieldset name="updates">
+		<field name="cloudpayments_product_key" type="text"
+			   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS"
+			   class="input-xlarge"/>
+	</fieldset>
 </form>
