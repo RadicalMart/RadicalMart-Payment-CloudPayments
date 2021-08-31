@@ -168,7 +168,41 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	}
 
 	/**
-	 * Method to create order.
+	 * Method to create order in RadicalMart.
+	 *
+	 * @param   object    $order   Order data object.
+	 * @param   Registry  $params  jAtomS component params.
+	 * @param   array     $links   jAtomS plugin links.
+	 *
+	 * @throws  Exception
+	 *
+	 * @return  array  Payment redirect data on success.
+	 *
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function onRadicalMartPay($order, $links, $params)
+	{
+		$result = array(
+			'pay_instant' => false,
+			'link'        => false,
+		);
+
+		// Check order payment method
+		if (empty($order->payment)
+			|| empty($order->payment->id)
+			|| empty($order->payment->plugin)
+			|| $order->payment->plugin !== 'cloudpayments') return $result;
+
+		// Get method params
+		$params = $this->getPaymentMethodParams($order->payment->id);
+		echo '<pre>', print_r($params, true), '</pre>';
+
+
+		exit('plugin fuck year');
+	}
+
+	/**
+	 * Method to create order in RadicalMart Express.
 	 *
 	 * @param   object    $order   Order data object.
 	 * @param   Registry  $params  jAtomS component params.
