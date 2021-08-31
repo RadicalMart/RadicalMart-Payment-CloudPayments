@@ -171,8 +171,8 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 * Method to create order in RadicalMart.
 	 *
 	 * @param   object    $order   Order data object.
-	 * @param   Registry  $params  jAtomS component params.
-	 * @param   array     $links   jAtomS plugin links.
+	 * @param   Registry  $params  RadicalMart component params.
+	 * @param   array     $links   RadicalMart plugin links.
 	 *
 	 * @throws  Exception
 	 *
@@ -205,8 +205,8 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 * Method to create order in RadicalMart Express.
 	 *
 	 * @param   object    $order   Order data object.
-	 * @param   Registry  $params  jAtomS component params.
-	 * @param   array     $links   jAtomS plugin links.
+	 * @param   Registry  $params  RadicalMart Express component params.
+	 * @param   array     $links   RadicalMart Express plugin links.
 	 *
 	 * @throws  Exception
 	 *
