@@ -388,14 +388,14 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 			$newStatus = (int) $params->get('paid_status');
 			if ($newStatus && $newStatus !== (int) $order->status->id && $requestModel->Status === 'Completed')
 			{
-				Factory::getUser()->set('id', -1);
 				$model->addLog($order->id, 'cloudpayments_paid', array(
 					'plugin'         => 'cloudpayments',
 					'group'          => 'radicalmart_payment',
 					'transaction_id' => $input['TransactionId'],
+					'user_id'        => -1
 				));
 
-				if (!$model->updateStatus($order->id, $newStatus))
+				if (!$model->updateStatus($order->id, $newStatus, false, -1))
 				{
 					$messages = array();
 					foreach ($model->getErrors() as $error)
@@ -590,14 +590,14 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 
 			if ($requestModel->Status === 'Completed' && $order->status->id !== 2)
 			{
-				Factory::getUser()->set('id', -1);
 				$model->addLog($order->id, 'cloudpayments_paid', array(
 					'plugin'         => 'cloudpayments',
 					'group'          => 'radicalmart_payment',
 					'transaction_id' => $input['TransactionId'],
+					'user_id'        => -1
 				));
 
-				if (!$model->updateStatus($order->id, 2))
+				if (!$model->updateStatus($order->id, 2, false, -1))
 				{
 					$messages = array();
 					foreach ($model->getErrors() as $error)
