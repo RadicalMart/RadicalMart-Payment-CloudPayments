@@ -21,7 +21,7 @@
 		<filename plugin="cloudpayments">cloudpayments.php</filename>
 	</files>
 	<updateservers>
-		<server type="extension" priority="1" name="RadicalMart - CloudPayments">
+		<server type="extension" priority="1" name="RadicalMart Payment: CloudPayments">
 			https://radicalmart.ru/update?element=plg_radicalmart_payment_cloudpayments
 		</server>
 	</updateservers>
