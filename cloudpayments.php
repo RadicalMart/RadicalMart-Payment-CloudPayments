@@ -2,7 +2,7 @@
 /*
  * @package     RadicalMart Package
  * @subpackage  plg_radicalmart_payment_cloudpayments
- * @version     __DEPLOY_VERSION__
+ * @version     1.1.0
  * @author      Delo Design - delo-design.ru
  * @copyright   Copyright (c) 2021 Delo Design. All rights reserved.
  * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
@@ -37,7 +37,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  JDatabaseDriver
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	protected $db = null;
 
@@ -55,7 +55,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @var  Registry
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.1.0
 	 */
 	protected $_paymentMethodParams = null;
 
@@ -85,7 +85,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @throws  Exception
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	public function onRadicalMartGetPaymentMethods($context, $method, $formData, $products, $currency)
 	{
@@ -116,7 +116,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return boolean True if can pay, False if not.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	public function onRadicalMartCheckOrderPay($context, $order)
 	{
@@ -146,7 +146,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return Registry Payment method params
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	protected function getPaymentMethodParams($pk = null)
 	{
@@ -179,7 +179,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 *
 	 * @return  array  Payment redirect data on success.
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.1.0
 	 */
 	public function onRadicalMartPay($order, $links, $params)
 	{
@@ -323,7 +323,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 * @param   RadicalMartModelPayment  $model   RadicalMart model.
 	 * @param   Registry                 $params  RadicalMart params.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	public function onRadicalMartCallback($input, $model, $params)
 	{
@@ -422,7 +422,7 @@ class plgRadicalMart_PaymentCloudPayments extends CMSPlugin
 	 * @param   string  $context  Context selector string.
 	 * @param   array   $log      Log data.
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.1.0
 	 */
 	public function onRadicalMartGetOrderLogs($context = null, &$log = array())
 	{
