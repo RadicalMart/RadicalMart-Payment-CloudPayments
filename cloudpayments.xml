@@ -1,28 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.9" type="plugin" group="radicalmart_payment" method="upgrade">
+<extension type="plugin" group="radicalmart_payment" method="upgrade">
 	<name>PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS</name>
-	<author>Delo Design</author>
-	<creationDate>October 2021</creationDate>
-	<copyright>Copyright © 2021 Delo Design. All rights reserved.</copyright>
+	<author>RadicalMart Team</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>Copyright © 2026 RadicalMart. All rights reserved.</copyright>
 	<license>https://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
-	<authorEmail>boss@delo-design.ru</authorEmail>
-	<authorUrl>https://delo-design.ru</authorUrl>
-	<version>1.1.0</version>
+	<authorEmail>info@radicalmart.ru</authorEmail>
+	<authorUrl>https://radicalmart.ru/</authorUrl>
+	<version>2.0.0-dev</version>
 	<description>PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\RadicalMartPayment\CloudPayments</namespace>
 	<scriptfile>script.php</scriptfile>
 	<languages folder="language">
-		<language tag="en-GB">en-GB/en-GB.plg_radicalmart_payment_cloudpayments.ini</language>
-		<language tag="en-GB">en-GB/en-GB.plg_radicalmart_payment_cloudpayments.sys.ini</language>
-		<language tag="ru-RU">ru-RU/ru-RU.plg_radicalmart_payment_cloudpayments.ini</language>
-		<language tag="ru-RU">ru-RU/ru-RU.plg_radicalmart_payment_cloudpayments.sys.ini</language>
+		<language tag="en-GB">en-GB/plg_radicalmart_payment_cloudpayments.ini</language>
+		<language tag="en-GB">en-GB/plg_radicalmart_payment_cloudpayments.sys.ini</language>
+		<language tag="ru-RU">ru-RU/plg_radicalmart_payment_cloudpayments.ini</language>
+		<language tag="ru-RU">ru-RU/plg_radicalmart_payment_cloudpayments.sys.ini</language>
 	</languages>
 	<files>
 		<folder>forms</folder>
-		<filename plugin="cloudpayments">cloudpayments.php</filename>
+		<folder>services</folder>
+		<folder plugin="cloudpayments">src</folder>
 	</files>
 	<updateservers>
-		<server type="extension" priority="1" name="RadicalMart Payment: CloudPayments">
-			https://radicalmart.ru/update?element=plg_radicalmart_payment_cloudpayments
+		<server type="extension" priority="1" name="RadicalMart Payment - CloudPayments">
+			https://sovmart.ru/update?element=plg_radicalmart_payment_cloudpayments
 		</server>
 	</updateservers>
 </extension>

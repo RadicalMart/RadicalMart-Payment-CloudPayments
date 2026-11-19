@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Joomla\Component\RadicalMart\Administrator\Field">
+	<fieldset name="settings_api" tab="settings"
+			  label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_API">
+		<fields name="params">
+			<field name="public_id" type="text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_PUBLIC_ID"
+				   required="true"
+				   autocomplete="false"/>
+			<field name="api_secret" type="password"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_API_SECRET"
+				   required="true"
+				   autocomplete="false"/>
+			<field name="inn" type="text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_INN"/>
+			<field name="taxation_system" type="list"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM"
+				   default="-1"
+				   layout="joomla.form.field.list-fancy-select">
+				<option value="-1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_DEFAULT</option>
+				<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_0</option>
+				<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_1</option>
+				<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_2</option>
+				<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_3</option>
+				<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_4</option>
+				<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_5</option>
+			</field>
+			<field name="calculation_place" type="text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CALCULATION_PLACE"/>
+			<field name="send_email" type="radio"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_SEND_EMAIL"
+				   class="btn-group btn-group-yesno"
+				   default="1">
+				<option value="1">JYES</option>
+				<option value="0">JNO</option>
+			</field>
+			<field name="send_sms" type="radio"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_SEND_SMS"
+				   class="btn-group btn-group-yesno"
+				   default="1">
+				<option value="1">JYES</option>
+				<option value="0">JNO</option>
+			</field>
+			<field name="payment_urls" type="urls_payment"
+				   plugin="cloudpayments"
+				   hiddenLabel="true"
+				   filter="unset"/>
+		</fields>
+	</fieldset>
+	<fieldset name="settings_statuses" tab="settings"
+			  label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_STATUSES">
+		<fields name="params">
+			<field name="statuses_available" type="statuses"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_STATUSES_AVAILABLE"
+				   description="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_STATUSES_AVAILABLE_DESCRIPTION"
+				   hint=" "
+				   multiple="true"
+				   required="true"
+				   layout="joomla.form.field.list-fancy-select"/>
+			<field name="statuses_paid" type="statuses"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_STATUSES_PAID"
+				   description="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_STATUSES_PAID_DESCRIPTION"
+				   required="true"
+				   layout="joomla.form.field.list-fancy-select">
+				<option value="">COM_RADICALMART_STATUS_SELECT</option>
+			</field>
+		</fields>
+	</fieldset>
+</form>
