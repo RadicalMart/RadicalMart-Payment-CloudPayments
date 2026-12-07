@@ -11,22 +11,11 @@
 				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_API_SECRET"
 				   required="true"
 				   autocomplete="false"/>
-			<field name="inn" type="text"
-				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_INN"/>
-			<field name="taxation_system" type="list"
-				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM"
-				   default="-1"
-				   layout="joomla.form.field.list-fancy-select">
-				<option value="-1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_DEFAULT</option>
-				<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_0</option>
-				<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_1</option>
-				<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_2</option>
-				<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_3</option>
-				<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_4</option>
-				<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_5</option>
-			</field>
-			<field name="calculation_place" type="text"
-				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CALCULATION_PLACE"/>
+			<field name="callback_url" type="copy_text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CALLBACK_URL"
+				   readonly="true"
+				   default="123123123"
+				   filter="unset"/>
 			<field name="send_email" type="radio"
 				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_SEND_EMAIL"
 				   class="btn-group btn-group-yesno"
@@ -41,10 +30,6 @@
 				<option value="1">JYES</option>
 				<option value="0">JNO</option>
 			</field>
-			<field name="payment_urls" type="urls_payment"
-				   plugin="cloudpayments"
-				   hiddenLabel="true"
-				   filter="unset"/>
 		</fields>
 	</fieldset>
 	<fieldset name="settings_statuses" tab="settings"
@@ -63,6 +48,37 @@
 				   required="true"
 				   layout="joomla.form.field.list-fancy-select">
 				<option value="">COM_RADICALMART_STATUS_SELECT</option>
+			</field>
+		</fields>
+	</fieldset>
+	<fieldset name="settings_receipt" tab="settings">
+		<fields name="params">
+			<field name="inn" type="text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_INN"/>
+			<field name="taxation_system" type="list"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM"
+				   default="-1"
+				   layout="joomla.form.field.list-fancy-select">
+				<option value="-1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_DEFAULT</option>
+				<option value="0">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_0</option>
+				<option value="1">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_1</option>
+				<option value="2">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_2</option>
+				<option value="3">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_3</option>
+				<option value="4">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_4</option>
+				<option value="5">PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_TAXATION_SYSTEM_5</option>
+			</field>
+			<field name="calculation_place" type="text"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CALCULATION_PLACE"/>
+		</fields>
+	</fieldset>
+	<fieldset name="settings_currency" tab="settings">
+		<fields name="params">
+			<field name="convert_to_rub" type="radio"
+				   label="PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_PARAMS_CONVERT_TO_RUB"
+				   class="btn-group btn-group-yesno"
+				   default="0">
+				<option value="1">JYES</option>
+				<option value="0">JNO</option>
 			</field>
 		</fields>
 	</fieldset>

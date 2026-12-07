@@ -20,10 +20,12 @@ use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Model\ModelInterface;
 use Joomla\Component\RadicalMart\Administrator\Helper\DebugHelper as RadicalMartDebugHelper;
 use Joomla\Component\RadicalMart\Administrator\Helper\ParamsHelper as RadicalMartParamsHelper;
+use Joomla\Component\RadicalMart\Administrator\Helper\PriceHelper as RadicalMartPriceHelper;
 use Joomla\Component\RadicalMart\Administrator\Helper\UserHelper as RadicalMartUserHelper;
 use Joomla\Component\RadicalMart\Administrator\Model\OrderModel as RadicalMartOrderModel;
 use Joomla\Component\RadicalMartExpress\Administrator\Helper\DebugHelper as RadicalMartExpressDebugHelper;
 use Joomla\Component\RadicalMartExpress\Administrator\Helper\ParamsHelper as RadicalMartExpressParamsHelper;
+use Joomla\Component\RadicalMartExpress\Administrator\Helper\PriceHelper as RadicalMartExpressPriceHelper;
 use Joomla\Component\RadicalMartExpress\Administrator\Helper\UserHelper as RadicalMartExpressUserHelper;
 use Joomla\Component\RadicalMartExpress\Administrator\Model\OrderModel as RadicalMartExpressOrderModel;
 use Joomla\Registry\Registry;
@@ -96,7 +98,6 @@ class IntegrationHelper
 		return false;
 	}
 
-
 	/**
 	 * Method to get ParamsHelper class name.
 	 *
@@ -121,6 +122,30 @@ class IntegrationHelper
 		return false;
 	}
 
+	/**
+	 * Method to get PriceHelper class name.
+	 *
+	 * @param   string  $component  Component name.  Component name.
+	 *
+	 * @return string|bool|RadicalMartPriceHelper|RadicalMartExpressPriceHelper Helper class name on success, False on failure.
+	 *
+	 * @since __DEPLOY_VERSION__
+	 */
+	public static function getPriceHelper(string $component): bool|string
+	{
+
+		if ($component === self::RadicalMart)
+		{
+			return RadicalMartPriceHelper::class;
+		}
+
+		if ($component === self::RadicalMartExpress)
+		{
+			return RadicalMartExpressPriceHelper::class;
+		}
+
+		return false;
+	}
 
 	/**
 	 * Method to get UserHelper class name.
@@ -196,7 +221,6 @@ class IntegrationHelper
 	{
 		return self::getModel($component, 'Order', 'Administrator');
 	}
-
 
 	/**
 	 * Method to add order log.

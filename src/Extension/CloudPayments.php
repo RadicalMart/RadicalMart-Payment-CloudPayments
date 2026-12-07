@@ -13,9 +13,11 @@ namespace Joomla\Plugin\RadicalMartPayment\CloudPayments\Extension;
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Component\RadicalMart\Site\Model\PaymentModel as RadicalMartPaymentModel;
 use Joomla\Component\RadicalMartExpress\Site\Model\PaymentModel as RadicalMartExpressPaymentModel;
 use Joomla\Event\SubscriberInterface;
@@ -53,17 +55,66 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	public static function getSubscribedEvents(): array
 	{
 		return [
-			'onRadicalMartGetOrderPaymentMethods'        => 'onGetOrderPaymentMethods',
-			'onRadicalMartGetOrderLogs'                  => 'onGetOrderLogs',
-			'onRadicalMartCheckOrderPay'                 => 'onCheckOrderPay',
-			'onRadicalMartPaymentPay'                    => 'onPaymentPay',
-			'onRadicalMartPaymentCallback'               => 'onPaymentCallback',
+			'onRadicalMartPrepareMethodForm'      => 'onRadicalMartPrepareMethodForm',
+			'onRadicalMartGetOrderPaymentMethods' => 'onGetOrderPaymentMethods',
+			'onRadicalMartGetOrderLogs'           => 'onGetOrderLogs',
+			'onRadicalMartCheckOrderPay'          => 'onCheckOrderPay',
+			'onRadicalMartPaymentPay'             => 'onPaymentPay',
+			'onRadicalMartPaymentCallback'        => 'onPaymentCallback',
+
 			'onRadicalMartExpressGetOrderPaymentMethods' => 'onGetOrderPaymentMethods',
 			'onRadicalMartExpressGetOrderLogs'           => 'onGetOrderLogs',
 			'onRadicalMartExpressCheckOrderPay'          => 'onCheckOrderPay',
 			'onRadicalMartExpressPaymentPay'             => 'onPaymentPay',
 			'onRadicalMartExpressPaymentCallback'        => 'onPaymentCallback'
 		];
+	}
+
+
+	/**
+	 * Prepare method form plugin.
+	 *
+	 * @param   Form      $form     A Form object being modified.
+	 * @param   mixed     $data     The original data for the form.
+	 * @param   Registry  $tmpData  Additional data from method/plugin.
+	 *
+	 * @since __DEPLOY_VERSION__
+	 */
+	public function onRadicalMartPrepareMethodForm(Form $form, mixed $data, mixed $tmpData)
+	{
+		$component = IntegrationHelper::RadicalMart;
+
+		$ParamsHelper = IntegrationHelper::getParamsHelper($component);
+		$params       = $ParamsHelper::getComponentParams();
+		$root         = Uri::getInstance()->toString(['scheme', 'host', 'port']);
+		$entry        = $root . '/' . $params->get('payment_entry', 'radicalmart_payment') . '/callback';
+		$form->setFieldAttribute('callback_url', 'default', $entry, 'params');
+
+		$PriceHelper = IntegrationHelper::getPriceHelper($component);
+		$currencies  = $PriceHelper::getCurrencies();
+
+		$xml = new \SimpleXMLElement('<?xml version="1.0" encoding="utf-8"?><form/>');
+		$xml->addAttribute('addfieldprefix', 'Joomla\Component\RadicalMart\Administrator\Field');
+		$fieldset = $xml->addChild('fieldset');
+		$fieldset->addAttribute('name', 'settings_currency');
+
+		$fields = $fieldset->addChild('fields');
+		$fields->addAttribute('name', 'params');
+		foreach ($currencies as $currency)
+		{
+			if ($currency['code'] === 'RUB')
+			{
+				continue;
+			}
+
+			$field = $fields->addChild('field');
+			$field->addAttribute('name', 'convert_rate_' . $currency['code']);
+			$field->addAttribute('type', 'price');
+			$field->addAttribute('label', '1 ' . $currency['code'] . ' = ');
+			$field->addAttribute('currency', 'RUB');
+		}
+
+		$form->load($xml);
 	}
 
 	/**
@@ -437,7 +488,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	protected function getPaymentMethodParams(string $component, int $method_id): Registry
 	{
 		$params = clone IntegrationHelper::getParamsHelper($component)::getPaymentMethodsParams($method_id);
-		foreach (['public_id', 'api_secret', 'inn'] as $name)
+		foreach (['public_id', 'api_secret', 'inn', 'callback_url'] as $name)
 		{
 			$params->set($name, trim((string) $params->get($name, '')));
 		}
@@ -489,6 +540,12 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			'SuccessRedirectUrl' => $links['success'] . '/' . $order->number,
 			'FailRedirectUrl'    => $links['error'] . '/' . $order->number
 		];
+
+		if ($this->getApplication()->getLanguage()->getTag() !== 'ru-RU')
+		{
+			$data['CultureName'] = 'en-US';
+		}
+
 		if (!empty($order->contacts['email']))
 		{
 			$data['Email']     = $order->contacts['email'];
@@ -514,14 +571,50 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 				$receipt['phone'] = $data['Phone'];
 			}
 
-			$data['JsonData'] = json_encode([
+			$data['JsonData'] = [
 				'cloudpayments' => [
 					'InvoiceId'       => $order->number,
 					'Type'            => 'Income',
 					'Inn'             => $params->get('inn'),
 					'customerReceipt' => $receipt
 				]
-			], JSON_UNESCAPED_UNICODE);
+			];
+		}
+
+		$code = $order->currency['code'];
+		if ($code !== 'RUB' && (int) $params->get('convert_to_rub', 0) === 1)
+		{
+			$PriceHelper = IntegrationHelper::getPriceHelper($component);
+
+			$rate = $PriceHelper::clean($params->get('convert_rate_' . $code, 0), 'RUB');
+			if (!empty($rate))
+			{
+
+				$data['Currency'] = 'RUB';
+				$data['Amount']   = $PriceHelper::clean($data['Amount'] * $rate, 'RUB');
+
+				if (!empty($data['JsonData']['cloudpayments']['customerReceipt']['items']))
+				{
+					$amount = 0;
+					foreach ($data['JsonData']['cloudpayments']['customerReceipt']['items'] as &$item)
+					{
+						$item['price']  = $PriceHelper::clean($item['price'] * $rate, 'RUB');
+						$item['amount'] = $PriceHelper::clean($item['price'] * $item['quantity'], 'RUB');
+
+						$amount += $item['amount'];
+					}
+
+					$amount = $PriceHelper::clean($amount, 'RUB');
+
+					$data['Amount']                                                                = $amount;
+					$data['JsonData']['cloudpayments']['customerReceipt']['amounts']['electronic'] = $amount;
+				}
+			}
+		}
+
+		if (isset($data['JsonData']))
+		{
+			$data['JsonData'] = json_encode($data['JsonData'], JSON_UNESCAPED_UNICODE);
 		}
 
 		return $data;
