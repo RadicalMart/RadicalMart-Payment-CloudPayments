@@ -22,6 +22,7 @@ use Joomla\Component\RadicalMart\Site\Model\PaymentModel as RadicalMartPaymentMo
 use Joomla\Component\RadicalMartExpress\Site\Model\PaymentModel as RadicalMartExpressPaymentModel;
 use Joomla\Event\SubscriberInterface;
 use Joomla\Http\HttpFactory;
+use Joomla\Http\Response;
 use Joomla\Plugin\RadicalMartPayment\CloudPayments\Helper\IntegrationHelper;
 use Joomla\Registry\Registry;
 
@@ -236,7 +237,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			'context'           => $context,
 			'order_id'          => $order->id,
 			'order_number'      => $order->number,
-			'payment_method_id' => $order->payment->id ?? null
+			'payment_method_id' => (isset($order->payment->id)) ? $order->payment->id : null
 		];
 
 		try
@@ -259,18 +260,21 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			$debugAction = 'Get payment method params';
 			$params      = $this->getPaymentMethodParams($component, (int) $order->payment->id);
 
-			$debugAction           = 'Prepare api request data';
-			$data                  = $this->getPayRequest($component, $order, $links, $params);
-			$debugData['amount']   = $data['Amount'];
-			$debugData['currency'] = $data['Currency'];
+			$debugAction               = 'Prepare api request data';
+			$request                   = $this->getPayRequest($component, $order, $links, $params);
+			$debugData['amount']       = $request['data']['Amount'];
+			$debugData['currency']     = $request['data']['Currency'];
+			$debugData['request_url']  = $request['url'];
+			$debugData['request_data'] = $request['data'];
 			$debug::addDebug($debugger, $debuggerFile, $debugAction = 'Create CloudPayments invoice', 'start',
 				null, $debugData);
 
-			$request = $this->sendRequest('orders/create', $data, $params, $debugData);
+			$response                   = $this->sendPostRequest($request['url'], $request['data'], $request['headers']);
+			$debugData['response_data'] = $response->toArray();
 			$debug::addDebug($debugger, $debuggerFile, $debugAction, 'success', null, $debugData);
 
 			$debugAction = 'Check invoice data';
-			$invoice     = $request->get('Model');
+			$invoice     = $response->get('Model');
 			if (empty($invoice->Url) || empty($invoice->Id))
 			{
 				throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INVALID_RESPONSE'));
@@ -338,7 +342,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 		$debugData    = [
 			'context'        => $context,
 			'order_id'       => null,
-			'transaction_id' => $input['TransactionId'] ?? null,
+			'transaction_id' => (isset($input['TransactionId'])) ? $input['TransactionId'] : null,
 			'input'          => array_intersect_key($input, array_flip([
 				'TransactionId', 'InvoiceId', 'Status', 'OperationType', 'Amount', 'Currency',
 				'PaymentAmount', 'PaymentCurrency', 'TestMode'
@@ -364,8 +368,8 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			}
 			$debugData['order_id']          = $order->id;
 			$debugData['order_number']      = $order->number;
-			$debugData['payment_method_id'] = $order->payment->id ?? null;
-			$debugData['order_status_id']   = $order->status->id ?? null;
+			$debugData['payment_method_id'] = (isset($order->payment->id)) ? $order->payment->id : null;
+			$debugData['order_status_id']   = (isset($order->status->id)) ? $order->status->id : null;
 			$debugAction                    = 'Check payment method';
 			if (!$this->checkOrderPaymentPlugin($order))
 			{
@@ -381,16 +385,33 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			$signed                       = true;
 			$debugData['signature_valid'] = true;
 
-			$debug::addDebug($debugger, $debuggerFile, $debugAction = 'Get CloudPayments transaction', 'start',
+			$debugAction = 'Prepare api request data';
+			if (!$params->get('public_id') || !$params->get('api_secret'))
+			{
+				throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INCORRECT_API_ACCESS'));
+			}
+
+			$url     = 'https://api.cloudpayments.ru/payments/get';
+			$data    = ['TransactionId' => $input['TransactionId']];
+			$headers = [
+				'Accept'        => 'application/json',
+				'Authorization' => 'Basic ' . base64_encode($params->get('public_id') . ':' . $params->get('api_secret'))
+			];
+
+			$debugData['request_url']  = $url;
+			$debugData['request_data'] = $data;
+			$debug::addDebug($debugger, $debuggerFile, $debugAction = 'Send validate api request', 'start',
 				null, $debugData);
-			$request = $this->sendRequest('payments/get', ['TransactionId' => $input['TransactionId']], $params, $debugData);
+			$response                   = $this->sendPostRequest($url, $data, $headers);
+			$debugData['response_data'] = $response->toArray();
 			$debug::addDebug($debugger, $debuggerFile, $debugAction, 'success', null, $debugData);
 
 			$debugAction                     = 'Check transaction data';
-			$transaction                     = $request->get('Model');
-			$debugData['transaction_status'] = $transaction->Status ?? null;
-			if ((string) ($transaction->TransactionId ?? '') !== (string) $input['TransactionId']
-				|| (string) ($transaction->InvoiceId ?? '') !== (string) $order->number)
+			$transaction                     = $response->get('Model');
+			$transactionId                   = (isset($transaction->TransactionId)) ? (string) $transaction->TransactionId : '';
+			$invoiceId                       = (isset($transaction->InvoiceId)) ? (string) $transaction->InvoiceId : '';
+			$debugData['transaction_status'] = (isset($transaction->Status)) ? $transaction->Status : null;
+			if ($transactionId !== (string) $input['TransactionId'] || $invoiceId !== (string) $order->number)
 			{
 				throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_TRANSACTION_MISMATCH'));
 			}
@@ -406,8 +427,8 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			$addLog = true;
 			foreach ($order->logs as $log)
 			{
-				if ($log['action'] === 'cloudpayments_paid'
-					&& (string) ($log['transaction_id'] ?? '') === (string) $transaction->TransactionId)
+				$logTransactionId = (isset($log['transaction_id'])) ? (string) $log['transaction_id'] : '';
+				if ($log['action'] === 'cloudpayments_paid' && $logTransactionId === $transactionId)
 				{
 					$addLog = false;
 
@@ -526,12 +547,17 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @throws \Exception
 	 *
-	 * @return array CloudPayments invoice request.
+	 * @return array Request URL, data and headers for creating a CloudPayments invoice.
 	 *
 	 * @since __DEPLOY_VERSION__
 	 */
 	protected function getPayRequest(string $component, object $order, array $links, Registry $params): array
 	{
+		if (!$params->get('public_id') || !$params->get('api_secret'))
+		{
+			throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INCORRECT_API_ACCESS'));
+		}
+
 		$data = [
 			'Amount'             => $order->total['final'],
 			'Currency'           => $order->currency['code'],
@@ -617,7 +643,14 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 			$data['JsonData'] = json_encode($data['JsonData'], JSON_UNESCAPED_UNICODE);
 		}
 
-		return $data;
+		return [
+			'url'     => 'https://api.cloudpayments.ru/orders/create',
+			'data'    => $data,
+			'headers' => [
+				'Accept'        => 'application/json',
+				'Authorization' => 'Basic ' . base64_encode($params->get('public_id') . ':' . $params->get('api_secret'))
+			]
+		];
 	}
 
 	/**
@@ -720,56 +753,93 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	}
 
 	/**
-	 * Send an authenticated API request and return its transaction or invoice model.
+	 * Method to send a POST request.
 	 *
-	 * @param   string    $method     CloudPayments API method.
-	 * @param   array     $data       Request data.
-	 * @param   Registry  $params     Payment method parameters.
-	 * @param   array     $debugData  Diagnostic context to extend with request and response data.
+	 * @param   string  $url      Request URL.
+	 * @param   array   $data     Request data.
+	 * @param   array   $headers  Request headers.
 	 *
 	 * @throws \Exception
 	 *
-	 * @return Registry CloudPayments response data.
+	 * @return Registry Parsed CloudPayments response data.
 	 *
 	 * @since __DEPLOY_VERSION__
 	 */
-	protected function sendRequest(string $method, array $data, Registry $params, array &$debugData): Registry
+	protected function sendPostRequest(string $url, array $data, array $headers = []): Registry
 	{
-		$url                       = 'https://api.cloudpayments.ru/' . $method;
-		$debugData['request_url']  = $url;
-		$debugData['request_data'] = $data;
-
-		if (!$params->get('public_id') || !$params->get('api_secret'))
+		if (!isset($headers['Content-Type']))
 		{
-			throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INCORRECT_API_ACCESS'));
+			$headers['Content-Type'] = 'application/json';
 		}
 
-		$headers  = [
-			'Content-Type'  => 'application/json',
-			'Accept'        => 'application/json',
-			'Authorization' => 'Basic ' . base64_encode($params->get('public_id') . ':' . $params->get('api_secret'))
-		];
-		$response = (new HttpFactory())->getHttp()->post($url,
-			json_encode($data, JSON_UNESCAPED_UNICODE), $headers, 20);
+		$data = json_encode($data, JSON_UNESCAPED_UNICODE);
 
-		$code                               = $response->getStatusCode();
-		$contents                           = (string) $response->getBody();
-		$debugData['response_code']         = $code;
-		$debugData['response_content_type'] = $response->getHeaderLine('Content-Type');
-		$debugData['response_body']         = $contents;
+		// Send request
+		$http = (new HttpFactory)->getHttp(
+			['transport.curl' =>
+				 [
+					 CURLOPT_SSL_VERIFYHOST => 0,
+					 CURLOPT_SSL_VERIFYPEER => 0
+				 ]
+			]
+		);
+
+		return $this->parseResponse($http->post($url, $data, $headers));
+	}
+
+	/**
+	 * Method to parse a CloudPayments API response.
+	 *
+	 * @param   Response  $response  HTTP response received from CloudPayments.
+	 *
+	 * @throws \Exception
+	 *
+	 * @return Registry Parsed CloudPayments response data.
+	 *
+	 * @since __DEPLOY_VERSION__
+	 */
+	protected function parseResponse(Response $response): Registry
+	{
+		$code     = $response->getStatusCode();
+		$message  = $response->getReasonPhrase();
+		$contents = (string) $response->getBody();
+		$details  = 'HTTP: ' . $code . PHP_EOL
+			. 'Content-Type: ' . $response->getHeaderLine('Content-Type') . PHP_EOL
+			. 'Response: ' . $contents;
+
 		if ($code !== 200)
 		{
 			throw new \Exception(Text::sprintf('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_HTTP',
-				$code, $response->getReasonPhrase()));
+					$code, $message) . PHP_EOL . $details, $code);
 		}
 
-		$result = new Registry($contents);
-		if (!$result->get('Success'))
+		if (empty($contents) || !str_starts_with($contents, '{'))
 		{
-			throw new \Exception($result->get('Message') ?: Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INVALID_RESPONSE'));
+			throw new \Exception(Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INVALID_RESPONSE')
+				. PHP_EOL . $details, $code);
 		}
 
-		return $result;
+		try
+		{
+			$registry = new Registry($contents);
+		}
+		catch (\Throwable $e)
+		{
+			throw new \Exception($e->getMessage() . PHP_EOL . $details, $code, $e);
+		}
+
+		if (!$registry->get('Success'))
+		{
+			$message = $registry->get('Message');
+			if (empty($message))
+			{
+				$message = Text::_('PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_ERROR_INVALID_RESPONSE');
+			}
+
+			throw new \Exception($message . PHP_EOL . $details, $code);
+		}
+
+		return $registry;
 	}
 
 	/**
