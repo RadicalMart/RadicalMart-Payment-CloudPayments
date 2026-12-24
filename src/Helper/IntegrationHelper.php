@@ -2,7 +2,7 @@
 /*
  * @package     RadicalMart Payment CloudPayments Plugin
  * @subpackage  plg_radicalmart_payment_cloudpayments
- * @version     __DEPLOY_VERSION__
+ * @version     2.0.0
  * @author      RadicalMart Team - radicalmart.ru
  * @copyright   Copyright (c) 2026 RadicalMart. All rights reserved.
  * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
@@ -40,7 +40,7 @@ class IntegrationHelper
 	 *
 	 * @var array
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected static array $_loggers = [];
 
@@ -52,7 +52,7 @@ class IntegrationHelper
 	 *
 	 * @return string|bool Component name on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getComponentFromContext(?string $context = null): string|bool
 	{
@@ -81,7 +81,7 @@ class IntegrationHelper
 	 *
 	 * @return string|bool|RadicalMartDebugHelper|RadicalMartExpressDebugHelper Helper class name on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getDebugHelper(string $component): bool|string
 	{
@@ -105,7 +105,7 @@ class IntegrationHelper
 	 *
 	 * @return string|bool|RadicalMartParamsHelper|RadicalMartExpressParamsHelper Helper class name on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getParamsHelper(string $component): bool|string
 	{
@@ -129,7 +129,7 @@ class IntegrationHelper
 	 *
 	 * @return string|bool|RadicalMartPriceHelper|RadicalMartExpressPriceHelper Helper class name on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getPriceHelper(string $component): bool|string
 	{
@@ -154,7 +154,7 @@ class IntegrationHelper
 	 *
 	 * @return string|bool|RadicalMartUserHelper|RadicalMartExpressUserHelper Helper class name on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getUserHelper(string $component): bool|string
 	{
@@ -183,7 +183,7 @@ class IntegrationHelper
 	 *
 	 * @return ModelInterface|bool Component model object instanse on success, False on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getModel(string $component, string $name, string $prefix = '',
 	                                array  $config = ['ignore_request' => true]): bool|ModelInterface
@@ -215,7 +215,7 @@ class IntegrationHelper
 	 *
 	 * @return bool|RadicalMartOrderModel|RadicalMartExpressOrderModel|null Admin order model on success, False or null on failure.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getOrderModel(string $component): bool|null|RadicalMartOrderModel|RadicalMartExpressOrderModel
 	{
@@ -232,7 +232,7 @@ class IntegrationHelper
 	 *
 	 * @throws \Exception
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function addOrderLog(string $component, int $order_id, string $action, array $data): void
 	{
@@ -254,7 +254,7 @@ class IntegrationHelper
 	 * @param   array        $data      Message advanced data.
 	 * @param   int          $code      Message code.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function addLog(string  $category, int $priority = Log::INFO,
 	                              ?string $message = null, array $data = [], int $code = 0): void

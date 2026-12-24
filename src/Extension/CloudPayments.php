@@ -2,7 +2,7 @@
 /*
  * @package     RadicalMart Payment CloudPayments Plugin
  * @subpackage  plg_radicalmart_payment_cloudpayments
- * @version     __DEPLOY_VERSION__
+ * @version     2.0.0
  * @author      RadicalMart Team - radicalmart.ru
  * @copyright   Copyright (c) 2026 RadicalMart. All rights reserved.
  * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
@@ -33,7 +33,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @var string
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public string $extension = 'plg_radicalmart_payment_cloudpayments';
 
@@ -42,7 +42,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @var bool
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected $autoloadLanguage = true;
 
@@ -51,7 +51,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return array Subscribed event names and their handler methods.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public static function getSubscribedEvents(): array
 	{
@@ -79,7 +79,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 * @param   mixed     $data     The original data for the form.
 	 * @param   Registry  $tmpData  Additional data from method/plugin.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onRadicalMartPrepareMethodForm(Form $form, mixed $data, mixed $tmpData)
 	{
@@ -127,7 +127,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 * @param   array   $products  Order products data.
 	 * @param   array   $currency  Order currency data.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onGetOrderPaymentMethods(string $context, object $method, array $formData,
 	                                         array  $products, array $currency): void
@@ -159,7 +159,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 * @param   string  $context  Context selector string.
 	 * @param   array   $log      Order log data to prepare for display.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onGetOrderLogs(string $context, array &$log): void
 	{
@@ -196,7 +196,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return bool True if the order can be paid with this method.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onCheckOrderPay(string $context, object $order): bool
 	{
@@ -224,7 +224,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return array Payment redirect data.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onPaymentPay(string $context, object $order, array $links, Registry $params): array
 	{
@@ -327,7 +327,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @throws \Exception
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	public function onPaymentCallback(string                                                 $context, array $input,
 	                                  RadicalMartPaymentModel|RadicalMartExpressPaymentModel $model, Registry $params): void
@@ -504,7 +504,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return Registry Payment method parameters.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function getPaymentMethodParams(string $component, int $method_id): Registry
 	{
@@ -530,7 +530,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return bool True if the order uses this payment plugin.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function checkOrderPaymentPlugin(object $order): bool
 	{
@@ -549,7 +549,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return array Request URL, data and headers for creating a CloudPayments invoice.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function getPayRequest(string $component, object $order, array $links, Registry $params): array
 	{
@@ -663,7 +663,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return array CloudKassir receipt data.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function getReceipt(object $receipt, Registry $params): array
 	{
@@ -763,7 +763,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return Registry Parsed CloudPayments response data.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function sendPostRequest(string $url, array $data, array $headers = []): Registry
 	{
@@ -796,7 +796,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @return Registry Parsed CloudPayments response data.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function parseResponse(Response $response): Registry
 	{
@@ -849,7 +849,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	 *
 	 * @throws \Exception
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function checkSignature(Registry $params): void
 	{
@@ -880,7 +880,7 @@ class CloudPayments extends CMSPlugin implements SubscriberInterface
 	/**
 	 * Method to set the CloudPayments callback response.
 	 *
-	 * @since __DEPLOY_VERSION__
+	 * @since 2.0.0
 	 */
 	protected function setCallbackResponse(): void
 	{

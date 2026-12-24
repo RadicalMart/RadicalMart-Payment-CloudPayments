@@ -2,12 +2,12 @@
 <extension type="plugin" group="radicalmart_payment" method="upgrade">
 	<name>PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS</name>
 	<author>RadicalMart Team</author>
-	<creationDate>November 2026</creationDate>
+	<creationDate>December 2026</creationDate>
 	<copyright>Copyright © 2026 RadicalMart. All rights reserved.</copyright>
 	<license>https://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
 	<authorEmail>info@radicalmart.ru</authorEmail>
 	<authorUrl>https://radicalmart.ru/</authorUrl>
-	<version>2.0.0-dev</version>
+	<version>2.0.0</version>
 	<description>PLG_RADICALMART_PAYMENT_CLOUDPAYMENTS_DESCRIPTION</description>
 	<namespace path="src">Joomla\Plugin\RadicalMartPayment\CloudPayments</namespace>
 	<scriptfile>script.php</scriptfile>
